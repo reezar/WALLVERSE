@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WALLVERSE — Wallpapers for every screen</title>
+<meta name="description" content="Discover beautiful wallpapers for every screen.">
+<style>
+:root{--bg:#090711;--panel:#151020;--panel2:#1d152b;--line:#352448;--purple:#a45cff;--pink:#df75ff;--txt:#f8f3ff;--muted:#b8abc8;--green:#8ff0c1;--red:#ff8eaa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#422064 0,transparent 42%),var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button,a{cursor:pointer}a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:#090711df;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.bar{min-height:76px;display:flex;align-items:center;gap:28px}.logo{font-size:27px;font-weight:950;letter-spacing:2px}.logo b{color:var(--purple);text-shadow:0 0 24px #a45cff}
+nav{display:flex;gap:20px;color:#d8cbe8;font-size:14px}nav a:hover{color:var(--pink)}.spacer{flex:1}
+.btn{border:1px solid #7546a1;background:linear-gradient(120deg,#7538c9,#b45cff);color:white;border-radius:12px;padding:11px 17px;font-weight:800;box-shadow:0 8px 28px #8e43df30}.btn.secondary{background:#20172c;border-color:var(--line);box-shadow:none}.btn:disabled{opacity:.5;cursor:not-allowed}
+.hero{text-align:center;padding:78px 0 46px}.pill{display:inline-block;border:1px solid #71499a;border-radius:30px;padding:7px 13px;color:#e2caff;background:#21142f;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(42px,7vw,82px);line-height:1.02;letter-spacing:-2px;margin:20px auto 14px;max-width:900px}.glow{color:#c38cff;text-shadow:0 0 32px #9b51ed80}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto 27px;font-size:17px}
+.search{display:flex;max-width:650px;margin:auto;background:#171020;border:1px solid #60407c;border-radius:15px;padding:6px;box-shadow:0 0 45px #a45cff20}.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:12px}
+.section{padding:20px 0}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:20px 0}.heading h2{margin:0;font-size:25px}.muted{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:10px;overflow:auto;padding:4px 0 18px}.chip{white-space:nowrap;background:#181222;border:1px solid var(--line);border-radius:30px;padding:9px 16px;color:#ddcbed}.chip.active,.chip:hover{border-color:var(--purple);background:#2a1940}
+.grid{columns:4 220px;column-gap:16px}.tile{break-inside:avoid;margin:0 0 16px;border:1px solid var(--line);background:var(--panel);border-radius:15px;overflow:hidden;position:relative;animation:rise .5s both}.tile:hover{border-color:#9c5de0;transform:translateY(-3px);box-shadow:0 15px 35px #0008,0 0 22px #a45cff25}.tile img{width:100%;display:block;min-height:150px;max-height:520px;object-fit:cover;background:#21152f}.tilefoot{display:flex;align-items:center;gap:10px;padding:11px 12px}.tiletitle{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.smallbtn{border:1px solid #624080;background:#241735;color:#e7d4ff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed #59416d;border-radius:16px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:30px 0;color:var(--muted);text-align:center}
+.modal{position:fixed;inset:0;background:#05030bdc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}.modal.show{display:flex}.box{width:min(650px,100%);max-height:90vh;overflow:auto;background:#171020;border:1px solid #68468a;border-radius:20px;padding:22px;box-shadow:0 20px 90px #000}.box h2{margin:0 0 16px}.field{display:block;width:100%;padding:12px 13px;margin:9px 0 14px;border:1px solid #49345e;border-radius:10px;background:#0e0b15;color:white}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hidden{display:none!important}.status{padding:11px;border-radius:10px;background:#241936;color:#e4ceff;margin:10px 0;overflow-wrap:anywhere}.adminbar{background:#171020;border:1px solid #634384;border-radius:15px;padding:16px;margin:20px 0}.filelist{max-height:170px;overflow:auto;font-size:12px;color:var(--muted)}.danger{border-color:#8e4057;color:#ffd8e1}.topnote{max-width:700px;margin:16px auto 0;color:var(--muted);font-size:12px}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.shell{padding:0 14px}.bar{min-height:68px;flex-wrap:wrap;padding:12px 0;gap:12px}.logo{font-size:23px}nav{order:3;width:100%;justify-content:space-between;gap:8px;font-size:12px}.bar>.spacer{display:none}.hero{padding:54px 0 30px}.grid{columns:2 145px}.heading h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="shell bar">
+<a class="logo" href="#"><span>WALL</span><b>VERSE</b></a>
+<nav><a href="#" data-nav="All">Home</a><a href="#" data-nav="Anime">Anime</a><a href="#" data-nav="Cars">Cars</a><a href="#" data-nav="Nature">Nature</a><a href="#" data-nav="Gaming">Gaming</a></nav>
+<div class="spacer"></div><button class="btn secondary" id="accountBtn">Admin Login</button>
+</div></header>
+<main class="shell">
+<section class="hero"><span class="pill">YOUR SCREEN. YOUR STYLE.</span><h1>Find your next <span class="glow">wallpaper.</span></h1><p>Explore beautiful wallpapers, save your favourites, and give every screen a new look.</p>
+<form class="search" id="searchForm"><input id="searchInput" placeholder="Search anime, cars, nature..." aria-label="Search wallpapers"><button class="btn">Search</button></form>
+<div class="topnote">Browse and download freely. Wallpaper uploads are managed only by the WALLVERSE owner.</div></section>
+<section class="section"><div class="heading"><div><h2>Explore categories</h2><div class="muted">Pick the vibe you want</div></div></div><div class="chips" id="categories"></div></section>
+<section class="section"><div class="heading"><div><h2 id="galleryTitle">Latest wallpapers</h2><div class="muted" id="galleryHint">Fresh inspiration for every screen</div></div><button class="btn hidden" id="uploadOpenBtn">＋ Upload wallpapers</button></div>
+<div id="adminPanel" class="adminbar hidden"></div><div id="gallery" class="grid"></div><div id="empty" class="empty hidden">No wallpapers have been published yet.</div><div id="pageMsg" class="status hidden"></div></section>
+</main>
+<footer><div class="shell">© <span id="year"></span> WALLVERSE · Wallpapers for every screen</div></footer>
+
+<div class="modal" id="authModal"><div class="box"><div class="row"><h2>Owner Login</h2><button class="smallbtn" data-close="authModal" style="flex:0">✕</button></div><div class="muted">Sign in with the owner email and password created in Supabase. Public visitors do not need an account.</div>
+<input class="field" id="authEmail" type="email" autocomplete="username" placeholder="Owner email"><input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="Password">
+<div class="row"><button class="btn" id="loginBtn">Login</button><button class="btn secondary" data-close="authModal">Cancel</button></div><div id="authMsg" class="status hidden"></div></div></div>
+
+<div class="modal" id="uploadModal"><div class="box"><div class="row"><h2>Upload wallpapers</h2><button class="smallbtn" data-close="uploadModal" style="flex:0">✕</button></div>
+<div class="muted">Only the owner account can upload. Supported: JPG, PNG, WebP. Maximum 5 MB per image.</div>
+<input class="field" type="text" id="wallTitle" maxlength="100" placeholder="Wallpaper title">
+<select class="field" id="wallCategory"><option>Anime</option><option>Cars</option><option>Nature</option><option>Gaming</option><option>Aesthetic</option><option>AMOLED</option><option>4K</option><option>Other</option></select>
+<input class="field" type="file" id="wallFiles" accept="image/jpeg,image/png,image/webp" multiple><div class="filelist" id="fileList">No files selected</div>
+<button class="btn" id="uploadBtn">Upload selected images</button><div id="uploadMsg" class="status hidden"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* WALLVERSE SETUP:
+   Paste the Project URL and the sb_publishable_ key from Supabase below.
+   NEVER paste a secret/service_role key into this public website.
+*/
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+const BUCKET_NAME = "wallpapers";
+
+const configured = SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_") &&
+  !SUPABASE_URL.includes("PASTE_") &&
+  !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+
+const $ = id => document.getElementById(id);
+$("year").textContent = new Date().getFullYear();
+let client = null, currentUser = null, isAdmin = false;
+let allItems = [], activeCategory = "All", searchTerm = "";
+
+const categories = ["All","4K","Anime","Cars","Nature","Gaming","Aesthetic","AMOLED","Other"];
+$("categories").innerHTML = categories.map(c =>
+  `<button class="chip ${c==="All"?"active":""}" data-cat="${c}">${c}</button>`
+).join("");
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function showMessage(id, message) {
+  $(id).textContent = message;
+  $(id).classList.remove("hidden");
+}
+function hideMessage(id) { $(id).classList.add("hidden"); }
+function openModal(id) { $(id).classList.add("show"); }
+function closeModal(id) { $(id).classList.remove("show"); }
+document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+
+function setCategory(category) {
+  activeCategory = category;
+  document.querySelectorAll(".chip").forEach(b => b.classList.toggle("active", b.dataset.cat === category));
+  document.querySelectorAll("[data-nav]").forEach(a => a.style.color = a.dataset.nav === category ? "#df75ff" : "");
+  $("galleryTitle").textContent = category === "All" ? "Latest wallpapers" : category + " wallpapers";
+  renderGallery();
+}
+$("categories").addEventListener("click", e => {
+  const button = e.target.closest("[data-cat]");
+  if (button) setCategory(button.dataset.cat);
+});
+document.querySelectorAll("[data-nav]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); setCategory(a.dataset.nav);
+}));
+$("searchForm").addEventListener("submit", e => {
+  e.preventDefault(); searchTerm = $("searchInput").value.trim().toLowerCase(); renderGallery();
+});
+$("accountBtn").addEventListener("click", () => {
+  if (currentUser) client.auth.signOut();
+  else openModal("authModal");
+});
+$("uploadOpenBtn").addEventListener("click", () => openModal("uploadModal"));
+
+function renderGallery() {
+  const list = allItems.filter(item =>
+    (activeCategory === "All" || item.category === activeCategory) &&
+    (!searchTerm || (item.title || "").toLowerCase().includes(searchTerm) ||
+      (item.category || "").toLowerCase().includes(searchTerm))
+  );
+  $("gallery").innerHTML = list.map(item => {
+    const publicUrl = client.storage.from(BUCKET_NAME).getPublicUrl(item.storage_path).data.publicUrl;
+    return `<article class="tile">
+      <a href="${safe(publicUrl)}" target="_blank" rel="noopener"><img loading="lazy" src="${safe(publicUrl)}" alt="${safe(item.title)}"></a>
+      <div class="tilefoot"><span class="tiletitle">${safe(item.title || "Untitled wallpaper")}</span>
+      <a class="smallbtn" href="${safe(publicUrl)}" target="_blank" rel="noopener" download>Download</a>
+      ${isAdmin ? `<button class="smallbtn danger" data-delete="${safe(item.id)}" data-path="${safe(item.storage_path)}">Delete</button>` : ""}
+      </div></article>`;
+  }).join("");
+  $("empty").classList.toggle("hidden", list.length > 0);
+  $("empty").textContent = allItems.length ? "No wallpapers match this search or category." : "No wallpapers have been published yet.";
+  $("gallery").querySelectorAll("[data-delete]").forEach(button => {
+    button.addEventListener("click", () => deleteWallpaper(button.dataset.delete, button.dataset.path));
+  });
+}
+
+async function loadGallery() {
+  hideMessage("pageMsg");
+  try {
+    const { data, error } = await client.from("wallpapers")
+      .select("id,title,category,storage_path,created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    allItems = data || [];
+    renderGallery();
+  } catch (error) {
+    showMessage("pageMsg", "Could not load wallpapers: " + error.message);
+  }
+}
+
+async function refreshAdminState() {
+  const { data: { user } } = await client.auth.getUser();
+  currentUser = user || null;
+  isAdmin = false;
+  if (currentUser) {
+    const { data, error } = await client.rpc("is_wallverse_admin");
+    if (!error) isAdmin = data === true;
+  }
+  $("accountBtn").textContent = currentUser ? (isAdmin ? "Admin · Logout" : "Logout") : "Admin Login";
+  $("uploadOpenBtn").classList.toggle("hidden", !isAdmin);
+  $("adminPanel").classList.toggle("hidden", !isAdmin);
+  if (isAdmin) {
+    $("adminPanel").innerHTML = `<div class="row"><div><b>WALLVERSE Admin Studio</b><div class="muted">You are signed in as the owner. Only this account can upload or delete wallpapers.</div></div><button class="btn" id="adminUploadButton">＋ Upload wallpapers</button></div>`;
+    $("adminUploadButton").addEventListener("click", () => openModal("uploadModal"));
+  }
+  renderGallery();
+}
+
+async function deleteWallpaper(id, storagePath) {
+  if (!isAdmin) return;
+  if (!confirm("Delete this wallpaper permanently?")) return;
+  try {
+    const { error: storageError } = await client.storage.from(BUCKET_NAME).remove([storagePath]);
+    if (storageError) throw storageError;
+    const { error: rowError } = await client.from("wallpapers").delete().eq("id", id);
+    if (rowError) throw rowError;
+    await loadGallery();
+  } catch (error) {
+    showMessage("pageMsg", "Delete failed: " + error.message);
+  }
+}
+
+$("loginBtn").addEventListener("click", async () => {
+  hideMessage("authMsg");
+  const email = $("authEmail").value.trim();
+  const password = $("authPassword").value;
+  if (!email || !password) return showMessage("authMsg", "Enter your owner email and password.");
+  $("loginBtn").disabled = true;
+  try {
+    const { error } = await client.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await refreshAdminState();
+    if (!isAdmin) {
+      await client.auth.signOut();
+      await refreshAdminState();
+      throw new Error("This account is not registered as the WALLVERSE owner.");
+    }
+    closeModal("authModal");
+    $("authPassword").value = "";
+  } catch (error) {
+    showMessage("authMsg", error.message);
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+$("wallFiles").addEventListener("change", () => {
+  $("fileList").textContent = [...$("wallFiles").files].map(f => f.name).join(" · ") || "No files selected";
+});
+
+$("uploadBtn").addEventListener("click", async () => {
+  if (!isAdmin || !currentUser) return showMessage("uploadMsg", "Please sign in with the owner account first.");
+  const files = [...$("wallFiles").files];
+  if (!files.length) return showMessage("uploadMsg", "Choose at least one image.");
+  const title = $("wallTitle").value.trim();
+  const category = $("wallCategory").value;
+  for (const file of files) {
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+      return showMessage("uploadMsg", file.name + ": only JPG, PNG and WebP are allowed.");
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      return showMessage("uploadMsg", file.name + ": file is larger than 5 MB.");
+    }
+  }
+  $("uploadBtn").disabled = true;
+  try {
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+      const storagePath = `${currentUser.id}/${crypto.randomUUID()}.${extension}`;
+      const { error: uploadError } = await client.storage.from(BUCKET_NAME)
+        .upload(storagePath, file, { contentType: file.type, upsert: false });
+      if (uploadError) throw uploadError;
+
+      const cleanTitle = title || file.name.replace(/\.[^.]+$/, "");
+      const { error: insertError } = await client.from("wallpapers").insert({
+        title: cleanTitle,
+        category,
+        storage_path: storagePath,
+        published: true
+      });
+      if (insertError) {
+        await client.storage.from(BUCKET_NAME).remove([storagePath]);
+        throw insertError;
+      }
+      showMessage("uploadMsg", `Uploaded ${i + 1} of ${files.length}…`);
+    }
+    $("wallFiles").value = "";
+    $("wallTitle").value = "";
+    $("fileList").textContent = "No files selected";
+    showMessage("uploadMsg", "Upload complete. Your wallpapers are now live.");
+    await loadGallery();
+  } catch (error) {
+    showMessage("uploadMsg", "Upload failed: " + error.message);
+  } finally {
+    $("uploadBtn").disabled = false;
+  }
+});
+
+async function start() {
+  if (!configured) {
+    showMessage("pageMsg", "Setup needed: add your Supabase Project URL and sb_publishable_ key in this file.");
+    return;
+  }
+  if (!window.supabase || !window.supabase.createClient) {
+    showMessage("pageMsg", "Could not load Supabase. Check your internet connection and reload.");
+    return;
+  }
+  client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  client.auth.onAuthStateChange(() => {
+    setTimeout(async () => { await refreshAdminState(); }, 0);
+  });
+  await refreshAdminState();
+  await loadGallery();
+}
+start();
+</script>
+</body>
+</html>
